@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Delight - Artisan Bakery & Coffee Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #2d1e0f;
+            background-color: #f9f0e5;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: url('https://images.unsplash.com/photo-1513104890138-7c749659a680') no-repeat center/cover;
+            height: 100vh;
+            position: relative;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(64, 42, 28, 0.7), rgba(255, 204, 77, 0.3));
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+            background: rgba(45, 30, 15, 0.8);
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: #2d1e0f;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #ffcc4d;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1em;
+            font-weight: 400;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ffcc4d;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffcc4d;
+        }
+
+     .hero {
+    position: relative;
+    z-index: 1;
+    padding: 40px 20px;
+    margin-top: 100px;
+    margin-bottom: 50px; /* Reduced from 100px to 50px */
+    min-height: 70vh; /* Ensures content fills a reasonable portion of the viewport */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.8em;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.6em;
+            margin-bottom: 40px;
+            font-weight: 300;
+            color: #f9f9f9;
+        }
+
+        .cta-button {
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #ffcc4d, #e6b53e);
+            color: #2d1e0f;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(255, 204, 77, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 50px;
+            text-align: center;
+        }
+
+        #about, #contact, #location {
+            background: linear-gradient(180deg, #fff, #f9f0e5);
+        }
+
+        #menu, #gallery, #testimonials {
+            background: linear-gradient(180deg, #f9f0e5, #fff);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            margin-bottom: 40px;
+            color: #402a1c;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffcc4d, #e6b53e);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #402a1c;
+        }
+
+        .menu-item p {
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(64, 42, 28, 0.6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            cursor: pointer;
+        }
+
+        /* Testimonials */
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            display: none;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff, #f9f0e5);
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .testimonial.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .testimonial h4 {
+            color: #402a1c;
+            font-weight: 600;
+        }
+
+        .testimonial .quote-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            color: #ffcc4d;
+            opacity: 0.3;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            color: #2d1e0f;
+            font-size: 24px;
+            background: linear-gradient(135deg, #ffcc4d, #e6b53e);
+            border-radius: 50%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .next {
+            right: -60px;
+        }
+
+        .prev {
+            left: -60px;
+        }
+
+        .prev:hover, .next:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Location */
+        #map {
+            height: 400px;
+            max-width: 800px;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: 600;
+            color: #402a1c;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #e6b53e;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #ffcc4d;
+            box-shadow: 0 0 8px rgba(255, 204, 77, 0.3);
+            outline: none;
+        }
+
+        .contact-form button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ffcc4d, #e6b53e);
+            border: none;
+            color: #2d1e0f;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(255, 204, 77, 0.5);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            max-width: 600px;
+            margin: 40px auto 0;
+            padding: 25px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsletter h3 {
+            font-family: 'Playfair Display', serif;
+            color: #402a1c;
+            margin-bottom: 15px;
+        }
+
+        .newsletter form {
+            display: flex;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e6b53e;
+            border-radius: 8px 0 0 8px;
+            font-size: 1em;
+        }
+
+        .newsletter button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ffcc4d, #e6b53e);
+            border: none;
+            color: #2d1e0f;
+            font-weight: 600;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .newsletter button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 204, 77, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #402a1c, #2d1e0f);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            margin: 0 15px;
+            font-size: 1.8em;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #ffcc4d;
+            transform: scale(1.2);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffcc4d, #e6b53e);
+            color: #2d1e0f;
+            padding: 12px 18px;
+            border-radius: 50%;
+            display: none;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.2em;
+            }
+
+            .hero p {
+                font-size: 1.3em;
+            }
+
+            .nav-links a {
+                margin: 0 10px;
+                font-size: 1em;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+
+            .menu-item img, .gallery-item img {
+                height: 200px;
+            }
+
+            .newsletter form {
+                flex-direction: column;
+            }
+
+            .newsletter input {
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter button {
+                border-radius: 8px;
+            }
+
+            .prev, .next {
+                width: 40px;
+                height: 40px;
+                line-height: 40px;
+                font-size: 20px;
+            }
+
+            .next {
+                right: -50px;
+            }
+
+            .prev {
+                left: -50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="home">
+        <nav>
+            <div class="logo">Cafe Delight</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#location">Location</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+        <div class="hero" data-aos="fade-up">
+            <h1 data-aos="fade-up" data-aos-delay="100">Welcome to Cafe Delight</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Savor artisan pastries, exquisite coffee, and a warm ambiance</p>
+            <a href="#menu" class="cta-button" data-aos="fade-up" data-aos-delay="300">Discover Our Menu</a>
+        </div>
+    </header>
+
+    <section id="about" data-aos="fade-up">
+        <h2>Our Story</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Cafe Delight is more than a bakery—it's a passion project born from love for fine ingredients and community. Established in 2020, we blend tradition with innovation to create memorable experiences. Join us for coffee, conversation, and culinary delight.</p>
+    </section>
+
+    <section id="menu" data-aos="fade-up">
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="bak.png" alt="Croissant">
+                <h3>Butter Croissant</h3>
+                <p>Flaky, golden, and baked fresh daily. $3.50</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="caf.png" alt="Cappuccino">
+                <h3>Cappuccino</h3>
+                <p>Rich espresso with velvety froth. $4.50</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="300">
+                <img src="cake.png" alt="Cheesecake">
+                <h3>Cheesecake</h3>
+                <p>Creamy, decadent, and simply divine. $5.00</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="400">
+                <img src="sour.png" alt="Sourdough">
+                <h3>Sourdough Bread</h3>
+                <p>Crisp crust with a soft, tangy heart. $4.00</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="500">
+                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2" alt="Macaron">
+                <h3>Assorted Macarons</h3>
+                <p>Delicate French treats in various flavors. $2.50 each</p>
+            </div>
+            <div class="menu-item" data-aos="zoom-in" data-aos-delay="600">
+                <img src="glass.png" alt="Latte">
+                <h3>Vanilla Latte</h3>
+                <p>Smooth espresso with vanilla and steamed milk. $4.75</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" data-aos="fade-up">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openModal('https://images.unsplash.com/photo-1514933651103-005eec06c04b')">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b" alt="Cafe Interior">
+                <div class="gallery-overlay">Cafe Interior</div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openModal('https://images.unsplash.com/photo-1509045196990-ef71e0b02df4')">
+                <img src="pas.png" alt="Pastries Display">
+                <div class="gallery-overlay">Pastries Display</div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300" onclick="openModal('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085')">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Coffee Brewing">
+                <div class="gallery-overlay">Coffee Brewing</div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="400" onclick="openModal('https://images.unsplash.com/photo-1512568400610-3f3f462baa0')">
+                <img src="out.png" alt="Outdoor Seating">
+                <div class="gallery-overlay">Outdoor Seating</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" data-aos="fade-up">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonial-carousel">
+            <div class="testimonial active" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>"The best croissants in town! The atmosphere is cozy and inviting."</p>
+                <h4>- Sarah J.</h4>
+            </div>
+            <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>"Amazing coffee and friendly staff. A perfect spot for meetings."</p>
+                <h4>- Michael R.</h4>
+            </div>
+            <div class="testimonial" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>"Love the variety of pastries. Always fresh and delicious!"</p>
+                <h4>- Emily T.</h4>
+            </div>
+            <a class="prev" onclick="changeTestimonial(-1)">&#10094;</a>
+            <a class="next" onclick="changeTestimonial(1)">&#10095;</a>
+        </div>
+    </section>
+
+    <section id="location" data-aos="fade-up">
+        <h2>Find Us</h2>
+        <p data-aos="fade-up" data-aos-delay="100">123 Bakery Street, Cityville, CA 90210</p>
+        <div id="map" data-aos="fade-up" data-aos-delay="200">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.928044318784!2d-117.8800629846805!3d33.812096980668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcd7d12b3b49e3%3A0x5c3a8c4e7b3b6f4!2sDisneyland!5e0!3m2!1sen!2sus!4v1695831234567" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section id="contact" data-aos="fade-up">
+        <h2>Get in Touch</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)" data-aos="fade-up" data-aos-delay="100">
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="newsletter" data-aos="fade-up" data-aos-delay="200">
+            <h3>Subscribe to Our Newsletter</h3>
+            <form onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Cafe Delight. Crafted with Passion by WebWeaver. <a href="[Your Portfolio URL]" style="color: #ffcc4d; text-decoration: none;">Hire me!</a></p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div id="galleryModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, easing: 'ease-out-cubic' });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Form handlers
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will respond soon.');
+            event.target.reset();
+        }
+
+        function handleNewsletter(event) {
+            event.preventDefault();
+            alert('Thank you for subscribing!');
+            event.target.reset();
+        }
+
+        // Gallery Modal
+        function openModal(src) {
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'flex';
+            modalImg.src = src;
+        }
+
+        function closeModal() {
+            document.getElementById('galleryModal').style.display = 'none';
+        }
+
+        // Testimonials Carousel
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial');
+
+        function showTestimonial(index) {
+            testimonials.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+        }
+
+        function changeTestimonial(n) {
+            currentTestimonial = (currentTestimonial + n + testimonials.length) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+
+        showTestimonial(currentTestimonial);
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Parallax for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scrollPosition = window.scrollY;
+            header.style.backgroundPositionY = `${scrollPosition * 0.5}px`;
+        });
+    </script>
+</body>
+</html>
